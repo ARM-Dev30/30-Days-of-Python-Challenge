@@ -61,23 +61,18 @@ def most_spoken_languages(top_n):
     
     sorted_countries_population = sorted(countries, key=lambda x: x.get("population"), reverse=True)
     population = dict()
-    count = 0
-    while True:
-        
-        for language in sorted_countries_population[count]["languages"]:
+    
+    for pais in sorted_countries_population:
+                
+        for language in pais['languages']:
             if language not in population:
-                population[language] = (sorted_countries_population[count]["population"] / 
-                                        len(sorted_countries_population[count]["languages"]))
+                population[language] = (pais["population"] / len(pais["languages"]))
             else:
-                population[language] = (sorted_countries_population[count]["population"] / 
-                                        len(sorted_countries_population[count]["languages"])) + population[language]
-        count += 1
+                population[language] = (pais["population"] / len(pais["languages"])) + population[language]
             
+    population = sorted(population.items(), key=lambda item: item[1], reverse=True)
         
-        if len(population) >= top_n:
-            break
-        
-    return sorted(population.items(), key=lambda item: item[1], reverse=True)
+    return population[:top_n]
 
     
 # Create a function called the most_populated_countries. It should return 10 or 20 most populated countries in descending order.
@@ -100,8 +95,8 @@ def most_populated_countries(top_n):
 
       
 def main():
-    #print(most_spoken_languages(5))
-    print(most_populated_countries(5))
+    print(most_spoken_languages(5))
+    #print(most_populated_countries(5))
 
 
 if __name__ == '__main__':
