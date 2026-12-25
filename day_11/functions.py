@@ -59,10 +59,9 @@ def valid_python_variable(variable):
 
 def most_spoken_languages(top_n):
     
-    sorted_countries_population = sorted(countries, key=lambda x: x.get("population"), reverse=True)
     population = dict()
     
-    for pais in sorted_countries_population:
+    for pais in countries:
                 
         for language in pais['languages']:
             if language not in population:
