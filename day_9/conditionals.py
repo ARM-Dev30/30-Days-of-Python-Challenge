@@ -27,24 +27,25 @@ person={
 
 def check_person_status(person):
     
-    if "is_married" and "country" in person:
+    if "is_married" in person and "country" in person:
         if person["is_married"] and person["country"].lower() == "finland":
-            print(f"{person["first_name"]} {person["last_name"]} lives in {person["country"]}. He is married.")
+            print(f"{person['first_name']} {person['last_name']} lives in {person['country']}. He is married.")
     
     if 'skills' in person:
-        print(f'Middle Skill: {person['skills'][len(person['skills'])//2]}')
+        print(f"Middle Skill: {person['skills'][len(person['skills'])//2]}")
         
         skill_limpias = [skill.lower() if isinstance(skill, str) else skill for skill in person['skills']]
         
         if 'python' in skill_limpias:
-            print(f"We have python!")
+            print("We have python!")
             
         if len(person['skills']) == 2 and all(req in skill_limpias for req in ['javascript', 'react']):
             print('He is a front end developer')
-        elif all(req in skill_limpias for req in ["node", "python", "mongodb"]):
-            print('He is a backend developer')
         elif all(req in skill_limpias for req in ["react", "node", "mongodb"]):
             print('He is a fullstack developer')
+        elif all(req in skill_limpias for req in ["node", "python", "mongodb"]):
+            print('He is a backend developer')
+
         else:
             print('unknown title')
         
